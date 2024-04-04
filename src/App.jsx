@@ -11,7 +11,7 @@ function App() {
   const [count, setCount] = useState(0);
   const [vehicle_request_count, setOrderCount] = useState(0);
   const retrieveCount = () => {
-    fetch(`${backend_url}/retrieve-counter`)
+    fetch(`${backend_url}${api_route}/retrieve-counter`)
     .then(
       res => res.json()
     )
@@ -28,7 +28,7 @@ function App() {
   }, []);
 
   const callApi = () => {
-    fetch(`${backend_url}/call-backend`, {
+    fetch(`${backend_url}${api_route}/call-backend`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
