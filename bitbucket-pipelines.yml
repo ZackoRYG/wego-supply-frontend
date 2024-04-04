@@ -25,5 +25,5 @@ pipelines:
               - pipe: atlassian/ssh-run:0.2.2
                 variables:
                   SSH_USER: $USER
-                  SERVER: $DEMAND_SERVER
+                  SERVER: $SUPPLY_SERVER
                   COMMAND: '/home/team21/SupplyFrontendDeployScript.sh -l'
