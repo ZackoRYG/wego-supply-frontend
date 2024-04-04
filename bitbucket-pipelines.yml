@@ -1,0 +1,29 @@
+# react-build pipeline
+
+image: node:16
+
+pipelines:
+  branches:
+    master:
+        # - step:
+        #     name: Build and Test
+        #     caches:
+        #       - node
+        #     script:
+        #       - npm install
+        #       - npm test
+        - step:
+            name: Code linting
+            script:
+              - npm install eslint
+              - npx eslint .
+            caches:
+              - node
+        - step:
+            name: Deploy Code
+            script:
+              - pipe: atlassian/ssh-run:0.2.2
+                variables:
+                  SSH_USER: $USER
+                  SERVER: $DEMAND_SERVER
+                  COMMAND: '/home/team21/SupplyFrontendDeployScript.sh -l'

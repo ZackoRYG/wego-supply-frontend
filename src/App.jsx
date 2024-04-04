@@ -4,10 +4,14 @@ import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
+  const backend_url = process.env.REACT_APP_BACKEND_URL;
+  const api_route = process.env.API_ROUTE;
+  const user_route = process.env.USER_ROUTE;
+
   const [count, setCount] = useState(0);
   const [vehicle_request_count, setOrderCount] = useState(0);
   const retrieveCount = () => {
-    fetch('http://127.0.0.1:6969/retrieve-counter')
+    fetch(`${backend_url}${api_route}/retrieve-counter`)
     .then(
       res => res.json()
     )
@@ -24,7 +28,7 @@ function App() {
   }, []);
 
   const callApi = () => {
-    fetch('http://127.0.0.1:6969/call-backend', {
+    fetch(`${backend_url}${api_route}/call-backend`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
