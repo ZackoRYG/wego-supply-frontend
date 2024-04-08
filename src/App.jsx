@@ -1,65 +1,37 @@
-import { useState, useEffect } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { Component, useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
-function App() {
-  const backend_url = process.env.REACT_APP_BACKEND_URL;
-  const api_route = process.env.API_ROUTE;
-  const user_route = process.env.USER_ROUTE;
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle';
+import 'https://kit.fontawesome.com/3756958fb0.js';
 
-  const [count, setCount] = useState(0);
-  const [vehicle_request_count, setOrderCount] = useState(0);
-  const retrieveCount = () => {
-    fetch(`${backend_url}${api_route}/retrieve-counter`)
-    .then(
-      res => res.json()
-    )
-    .then(
-      data => {
-        setOrderCount(data.count_sum)
-        console.log(data)
-      }
-    )
+import SkinnyDashboard from './components/SkinnyDashboard.jsx'
+import SignUp from './components/SignUp.jsx';
+import Login from './components/Login.jsx';
+
+import './styles/wego_theme.css';
+
+class App extends Component {
+  render() {
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route
+                    path="/"
+                    element={<SkinnyDashboard />}
+                ></Route>
+                <Route
+                    path="/login"
+                    element={<Login />}
+                ></Route>
+                <Route
+                    path="/sign-up"
+                    element={<SignUp />}
+                ></Route>
+            </Routes>
+        </BrowserRouter>
+    );
   }
-
-  useEffect(() => {
-    retrieveCount();
-  }, []);
-
-  const callApi = () => {
-    fetch(`${backend_url}${api_route}/call-backend`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ key: 'value' }) // Sample JSON data to send
-    })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-      console.log(response.json())
-      return response.json();
-    })
-    .then(data => {
-      console.log(data); // Handle the response data here
-    })
-    .catch(error => {
-      console.error('There was a problem with your fetch operation:', error);
-    });
-
-  };
-  return (
-    <>
-      <h1>Vehicle Skinny Dashboard</h1>
-      <div className="card">
-        <p>
-        Vehicle Requests: {vehicle_request_count}
-        </p>
-      </div>
-    </>
-  )
 }
 
 export default App

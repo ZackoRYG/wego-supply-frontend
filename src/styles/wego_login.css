@@ -1,0 +1,54 @@
+#loginPage {
+  height: 80vh;
+  background-color: var(--primary-container);
+}
+
+#loginBox {
+  border: 5px solid var(--primary);
+  border-radius: 6px;
+  min-width: 420px;
+}
+
+.btn-primary {
+  background-color: var(--tertiary);
+  border-color: var(--tertiary);
+}
+.btn-primary:hover, .btn-primary:active, .btn-primary:focus {
+  background-color: var(--tertiary-fixed-dim) !important;
+  color: var(--on-tertiary-container) !important;
+  border-color: var(--tertiary-fixed-dim) !important;
+}
+
+.username, .password {
+  margin-bottom: 5px;
+}
+
+#username, #password {
+  padding-left: 5px;
+  margin: 0 5px;
+}
+
+#loginButton {
+  margin: 10px 0;
+}
+
+#loginFailText {
+  color: var(--error);
+  font-size: 0.8em;
+  padding: 5px 0;
+  margin: 0;
+}
+
+#signUpText {
+  margin: 10px 0;
+}
+
+#signUpButton {
+  line-height: 18px;
+  margin-left: 7px;
+}
+
+#signUpPageButton:hover {
+  background-color: rgb(4, 166, 4); 
+  color: white;
+}
