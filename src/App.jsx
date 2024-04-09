@@ -18,7 +18,7 @@ class App extends Component {
             <Routes>
                 <Route
                     path="/"
-                    element={<Dashboard />}
+                    element={<SkinnyDashboard />}
                 ></Route>
                 <Route
                     path="/login"
