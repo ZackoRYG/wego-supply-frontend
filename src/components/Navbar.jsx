@@ -32,12 +32,12 @@ function Navbar() {
           </Link>
         </div>
         <div className="col-8">
-          <form className="d-flex">
+          {/* <form className="d-flex">
             <input className="searchbar" type="text" placeholder="Search" />
             <button className="navbar-btn" type="button">
               Search
             </button>
-          </form>
+          </form> */}
         </div>
         <div className="col-2 d-flex">
           {user ? (

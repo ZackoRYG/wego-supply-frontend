@@ -115,7 +115,7 @@ function Login(){
                   placeholder="*********"
                   id="password"
                   name="password"
-                  pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,}$"
+                  pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&])(?!.*[';\\ *]).{8,}$"
                   title="Password must be at least 8 characters long, contain at least one digit, one uppercase letter, one lowercase letter, and one special character (!@#$%^&*)"
                   required=""
                   value={loginForm.password}

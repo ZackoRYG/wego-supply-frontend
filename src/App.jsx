@@ -5,9 +5,9 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle';
 import 'https://kit.fontawesome.com/3756958fb0.js';
 
-import SkinnyDashboard from './components/SkinnyDashboard.jsx'
-import SignUp from './components/SignUp.jsx';
-import Login from './components/Login.jsx';
+import Dashboard from './pages/Dashboard.jsx'
+import SignUp from './pages/SignUp.jsx';
+import Login from './pages/Login.jsx';
 
 import './styles/wego_theme.css';
 
@@ -18,7 +18,7 @@ class App extends Component {
             <Routes>
                 <Route
                     path="/"
-                    element={<SkinnyDashboard />}
+                    element={<Dashboard />}
                 ></Route>
                 <Route
                     path="/login"
