@@ -71,6 +71,7 @@
 
 body {
     background-color: var(--primary-container);
+    width: 100vw;
 }
 
 .pagemain {
