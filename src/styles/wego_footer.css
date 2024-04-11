@@ -1,0 +1,9 @@
+.footer {
+    color: var(--on-primary);
+    background-color: var(--primary);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+footer {
+    border-top: 1px solid var(--on-primary);
+}

@@ -1,0 +1,40 @@
+.navbar {
+    /* display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    height: 50px; */
+    padding: 5px 0;
+}
+
+.logo {
+    height: 50px;
+    filter: invert(85%) sepia(7%) saturate(1492%) hue-rotate(181deg) brightness(104%) contrast(102%); /* Change logo SVG color to primary-container */
+}
+
+.searchbar {
+    width: 80%;
+    height: 40px;
+    margin: 13px 20px;
+    padding-left: 5px; /* Search text offset from left */
+}
+
+.navbar-btn {
+    margin: 10px 0;
+    padding: 10px;
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+    border: none;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 1.1em;
+}
+.navbar-btn:hover {
+    background-color: var(--primary-fixed-dim);
+    color: white;
+}
+
+#userDisplay {
+    color: var(--on-primary);
+}
