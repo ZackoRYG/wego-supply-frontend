@@ -10,6 +10,7 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import Dashboard from './pages/Dashboard.jsx';
 import SignUp from './pages/SignUp.jsx';
 import Login from './pages/Login.jsx';
+import AddVehicle from './pages/AddVehicle.jsx';
 
 import './styles/wego_theme.css';
 
@@ -29,6 +30,10 @@ class App extends Component {
                 <Route
                     path="/sign-up"
                     element={<SignUp />}
+                ></Route>
+                <Route
+                    path="/add-vehicle"
+                    element={<AddVehicle />}
                 ></Route>
             </Routes>
         </BrowserRouter>

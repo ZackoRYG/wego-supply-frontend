@@ -1,4 +1,32 @@
+
+
 function OptionsPanel() {
+
+    const filterIdle = (e) => {
+        const vehiclesToFilter = document.getElementsByClassName("idle");
+        for (let i = 0; i < vehiclesToFilter.length; i++) {
+            vehiclesToFilter[i].parentElement.classList.toggle('d-none');
+        }
+    }
+    const filterDeliv = (e) => {
+        const vehiclesToFilter = document.getElementsByClassName("deliv");
+        for (let i = 0; i < vehiclesToFilter.length; i++) {
+            vehiclesToFilter[i].parentElement.classList.toggle('d-none');
+        }
+    }
+    const filterMaint = (e) => {
+        const vehiclesToFilter = document.getElementsByClassName("maint");
+        for (let i = 0; i < vehiclesToFilter.length; i++) {
+            vehiclesToFilter[i].parentElement.classList.toggle('d-none');
+        }
+    }
+    const filterError = (e) => {
+        const vehiclesToFilter = document.getElementsByClassName("error");
+        for (let i = 0; i < vehiclesToFilter.length; i++) {
+            vehiclesToFilter[i].parentElement.classList.toggle('d-none');
+        }
+    }
+
     return (
         <div className="accordion accordion-flush" id="optionsPanel">
             <div className="accordion-item">
@@ -20,7 +48,8 @@ function OptionsPanel() {
                             type="checkbox"
                             defaultValue=""
                             id="checkboxIdle"
-                            defaultChecked=""
+                            defaultChecked="checked"
+                            onChange={filterIdle}
                             />
                             <label className="form-check-label" htmlFor="checkboxIdle">
                             Idle
@@ -32,7 +61,8 @@ function OptionsPanel() {
                             type="checkbox"
                             defaultValue=""
                             id="checkboxDelivering"
-                            defaultChecked=""
+                            defaultChecked="checked"
+                            onChange={filterDeliv}
                             />
                             <label className="form-check-label" htmlFor="checkboxDelivering">
                             Delivering
@@ -44,7 +74,8 @@ function OptionsPanel() {
                             type="checkbox"
                             defaultValue=""
                             id="checkboxMaint"
-                            defaultChecked=""
+                            defaultChecked="checked"
+                            onChange={filterMaint}
                             />
                             <label className="form-check-label" htmlFor="checkboxMaint">
                             Maintenance
@@ -56,15 +87,13 @@ function OptionsPanel() {
                             type="checkbox"
                             defaultValue=""
                             id="checkboxError"
-                            defaultChecked=""
+                            defaultChecked="checked"
+                            onChange={filterError}
                             />
                             <label className="form-check-label" htmlFor="checkboxError">
                             Error
                             </label>
                         </div>
-                        <a className="navbar-btn mx-auto my-1" href="">
-                            Filter
-                        </a>
                     </div>
                 </div>
             </div>

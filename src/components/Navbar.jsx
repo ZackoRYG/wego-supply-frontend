@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 
 import '../styles/wego_navbar.css';
 
+import logo from '../assets/WeGoLogo.svg';
+
 function Navbar() { 
   const [user, setUser] = useState();
 
@@ -26,12 +28,13 @@ function Navbar() {
           <Link to="/">
             <img
               className="navbar-brand logo"
-              src="src/assets/WeGoLogo.svg"
+              src={logo}
               alt="WeGo_Logo"
             />
           </Link>
         </div>
         <div className="col-8">
+          <Link to="/add-vehicle" className="navbar-btn" style={{ marginLeft: "auto" }}>Add Vehicle</Link>
           {/* <form className="d-flex">
             <input className="searchbar" type="text" placeholder="Search" />
             <button className="navbar-btn" type="button">

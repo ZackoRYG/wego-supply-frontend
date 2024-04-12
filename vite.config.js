@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => {
       // Define environment-specific variables
       'process.env.REACT_APP_BACKEND_URL': JSON.stringify(
         mode === 'production'
-          ? 'https://team-21.seuswe.rocks'
+          ? 'https://team-21.supply.seuswe.rocks'
           : 'http://localhost:6969'
       ),
       'process.env.API_ROUTE': JSON.stringify('/api'),
