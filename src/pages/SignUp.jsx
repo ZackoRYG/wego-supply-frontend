@@ -61,7 +61,7 @@ function SignUp(){
             })
     
             // not sure if await is necesary 
-            let res = await fetch(`${backend_url}${api_route}${user_route}/user-signup`, {
+            let res = await fetch(`https://team-21.supply.seuswe.rocks${api_route}${user_route}/user-signup`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
