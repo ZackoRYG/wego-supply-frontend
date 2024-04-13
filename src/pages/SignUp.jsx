@@ -66,7 +66,8 @@ function SignUp(){
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: signupFormJSON
+            body: signupFormJSON,
+            credentials: 'include'
             })
             if (!res.ok) { // API was not called successfully
                 throw new Error('Network response was not ok');
