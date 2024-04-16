@@ -12,9 +12,9 @@ function AddVehicle(){
 
   // Form variable declaration
 
-  // const [vehicleForm, populateVehicleForm] = useState({});
-  // const [user, setUser] = useState();
-  // const navigate = useNavigate();
+  const [vehicleForm, populateVehicleForm] = useState({vin: '', lat: '', long: ''});
+  const [user, setUser] = useState();
+  const navigate = useNavigate();
 
   // Toggles password visibility when eye icon is clicked.
   const togglePassword = (e) => {
@@ -28,12 +28,11 @@ function AddVehicle(){
     toggleIcon.classList.toggle('fa-eye-slash');
   }
 
-  // Populates loginForm constant
-  // with values entered by user
-  // const handleFormInput = (e) => {
-  //   const {name, value} = e.target;
-  //   populateVehicleForm({...addVehicleForm, [name]:value})
-  // }
+  // Populates addVehicleForm constant with values entered by user
+  const handleFormInput = (e) => {
+    const {name, value} = e.target;
+    populateVehicleForm({...addVehicleForm, [name]:value})
+  }
 
   // Do API call to flask
   // with form info
@@ -41,11 +40,12 @@ function AddVehicle(){
 
     e.preventDefault()
 
-    // // define form json
-    // let loginFormJSON = JSON.stringify({
-    //   username: loginForm.username,
-    //   password: loginForm.password
-    // })
+    // define form json
+    let addVehicleFormJSON = JSON.stringify({
+      vID: vehicleForm.vin,
+      lat: vehicleForm.lat,
+      long: vehicleForm.long
+    })
 
     // // not sure if await is necesary 
     // let res = await fetch(`${backend_url}${api_route}${user_route}/user-login`, {
@@ -88,7 +88,49 @@ function AddVehicle(){
         <div id="addVehicleBox" className="card p-4">
           <form method="POST" name="addVehicleForm" onSubmit={handleVehicleFormSubmit}>
             <h1>Add Vehicle</h1>
-            <div className="container">
+            <div className="container d-flex flex-column align-items-start justify-content-center">
+              <div className="inputField"><label htmlFor="vin" className="textInForm">
+                <b>Vehicle ID:</b>
+              </label>
+              <input
+                type="text"
+                placeholder="UserName123"
+                id="vin"
+                name="vin"
+                pattern="[a-zA-Z0-9_]{3,20}"
+                title="Username must be between 3 to 20 characters long, and contain only letters, numbers, and underscores"
+                required=""
+                value={vehicleForm.vin}
+                onChange={handleFormInput}
+              /></div>
+              <div className="inputField"><label htmlFor="lat" className="textInForm">
+                  <b>Latitude:</b>
+                </label>
+                <input
+                  type="text"
+                  placeholder="UserName123"
+                  id="lat"
+                  name="lat"
+                  pattern="^[0-9.-]*$"
+                  title="Latitude must be between -90 and 90, inclusive."
+                  required=""
+                  value={vehicleForm.lat}
+                  onChange={handleFormInput}
+                /></div>
+                <div className="inputField"><label htmlFor="long" className="textInForm">
+                  <b>Longitude:</b>
+                </label>
+                <input
+                  type="text"
+                  placeholder="UserName123"
+                  id="long"
+                  name="long"
+                  pattern="^[0-9.-]*$"
+                  title="Longitude must be between -180 and 180, inclusive."
+                  required=""
+                  value={vehicleForm.long}
+                  onChange={handleFormInput}
+                /></div>
               <button id="addVehicleButton" className="btn btn-primary w-100 mx-auto">
                 Register Vehicle
               </button>
