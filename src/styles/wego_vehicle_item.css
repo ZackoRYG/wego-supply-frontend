@@ -1,0 +1,38 @@
+.vehicle {
+    display: flex;
+    position: relative;
+    align-items: center;
+    
+    height: 40px;
+    /* margin: 10px; */
+    padding: 23px;
+
+    background-color: var(--tertiary-fixed);
+
+    font-size: 22px;
+    color: var(--on-tertiary-container);
+    text-decoration: none;
+}
+.vehicle:hover {
+    background-color: var(--tertiary-fixed-dim);
+}
+
+.indicator {
+    display: inline-block;
+    height: 1em;
+    width: 1em;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+.idle {
+    background-color: var(--primary);
+}
+.deliv {
+    background-color: rgb(83, 179, 83);
+}
+.maint {
+    background-color: goldenrod;
+}
+.error {
+    background-color: var(--error);
+}

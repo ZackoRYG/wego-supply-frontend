@@ -56,6 +56,20 @@
     font-family: "Inter", sans-serif;
     transition: all 0.15s ease-in-out !important;
 }
+
+*::-webkit-scrollbar-thumb {
+	background: var(--tertiary-fixed-dim) !important;
+	border: 1px outset var(--tertiary-fixed) !important;
+	border-radius: 10px !important;
+}
+*::-webkit-scrollbar-track {
+	background: var(--tertiary-container) !important;
+}
+*::-webkit-scrollbar {
+	width: 5px !important;
+	height: 5px !important;
+}
+
 .primary {
     background-color: var(--primary);
 }
@@ -71,6 +85,7 @@
 
 body {
     background-color: var(--primary-container);
+    width: 100%;
 }
 
 .pagemain {

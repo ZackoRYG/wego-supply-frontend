@@ -1,0 +1,38 @@
+#addVehiclePage {
+    height: 80vh;
+    background-color: var(--primary-container);
+  }
+  
+  #addVehicleBox {
+    border: 5px solid var(--primary);
+    border-radius: 6px;
+    min-width: 420px;
+  }
+  
+  .btn-primary {
+    background-color: var(--tertiary);
+    border-color: var(--tertiary);
+  }
+  .btn-primary:hover, .btn-primary:active, .btn-primary:focus {
+    background-color: var(--tertiary-fixed-dim) !important;
+    color: var(--on-tertiary-container) !important;
+    border-color: var(--tertiary-fixed-dim) !important;
+  }
+  
+  #addVehicleButton {
+    margin: 10px 0;
+  }
+
+  .textInForm { 
+    margin-right: 5px;
+  }
+  .inputField {
+    margin: 10px 0;
+  }
+  
+  /* #failText {
+    color: var(--error);
+    font-size: 0.8em;
+    padding: 5px 0;
+    margin: 0;
+  } */

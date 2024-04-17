@@ -1,6 +1,6 @@
 import React from "react";
 
-import './styles/wego_footer.css';
+import '../styles/wego_footer.css';
 
 function Footer(){
     return (
