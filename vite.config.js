@@ -13,7 +13,8 @@ export default defineConfig(({ mode }) => {
           : 'http://localhost:6969'
       ),
       'process.env.API_ROUTE': JSON.stringify('/api'),
-      'process.env.USER_ROUTE': JSON.stringify('/user')
+      'process.env.USER_ROUTE': JSON.stringify('/user'),
+      'process.env.DATA_ROUTE': JSON.stringify('/data')
     },
   };
 });

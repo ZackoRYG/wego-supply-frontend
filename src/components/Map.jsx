@@ -6,6 +6,11 @@ import "../styles/wego_map.css";
 function Map(){
 
     // const fleetMap = document.getElementById("fleetMap");
+    const placeHolderVIN = 1001
+
+    const backend_url = process.env.REACT_APP_BACKEND_URL;
+    const api_route = process.env.API_ROUTE;
+    const data_route = process.env.DATA_ROUTE;
 
     mapboxgl.accessToken = 'pk.eyJ1IjoiZmlubjA3IiwiYSI6ImNsc2RzeWs5bDAwZ3gyanBqNGNoYmFvejYifQ.BT-DZloFB8-nheNJvf_0Ag';
     const mapContainer = useRef(null);
@@ -24,6 +29,79 @@ function Map(){
         });
 
     });
+
+    async function showRoute(json_route) {
+        const route = json_route//data.geometry.coordinates;
+        const geojson = {
+            type: 'Feature',
+            properties: {},
+            geometry: {
+              type: 'LineString',
+              coordinates: route
+            }
+          };
+          // if the route already exists on the map, we'll reset it using setData
+          if (map.current.getSource('route')) {
+            map.current.getSource('route').setData(geojson);
+          }
+          // otherwise, we'll make a new request
+          else {
+            map.current.addLayer({
+              id: 'route',
+              type: 'line',
+              source: {
+                type: 'geojson',
+                data: geojson
+              },
+              layout: {
+                'line-join': 'round',
+                'line-cap': 'round'
+              },
+              paint: {
+                'line-color': '#3887be',
+                'line-width': 5,
+                'line-opacity': 0.75
+              }
+            });
+        }
+    };
+
+    const handleGetVehicleRoute = async() =>{
+  
+      // define form json
+      
+      var vin = placeHolderVIN
+  
+      // not sure if await is necesary 
+      let res = await fetch(`${backend_url}${api_route}${data_route}/vehicle-route-request/` + vin, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json'
+        },
+      })
+      if (!res.ok) { // API was not called successfully
+        throw new Error('Network response was not ok');
+      }
+      
+      try {
+          let returnJSON = await res.json();
+          console.log(returnJSON);
+      
+          let status = returnJSON.status;
+          console.log("Status is:", status);
+      
+          if (status == "success") {
+            showRoute(returnJSON.route)
+          } else {
+              errorMsg.classList.remove('d-none');
+          }
+      } catch (error) {
+          console.error('Error parsing JSON:', error);
+      }
+    }
+
+    handleGetVehicleRoute()
     
     // var markerLon = -97.75280733759806
     // var markerLat = 30.22900303498313
