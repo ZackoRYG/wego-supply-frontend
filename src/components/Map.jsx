@@ -22,7 +22,6 @@ function Map(){
             center: [lon, lat],
             zoom: zoom
         });
-
     });
     
     // var markerLon = -97.75280733759806
