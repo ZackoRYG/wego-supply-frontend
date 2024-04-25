@@ -14,7 +14,8 @@ export default defineConfig(({ mode }) => {
       ),
       'process.env.API_ROUTE': JSON.stringify('/api'),
       'process.env.USER_ROUTE': JSON.stringify('/user'),
-      'process.env.DATA_ROUTE': JSON.stringify('/data')
+      'process.env.DATA_ROUTE': JSON.stringify('/data'),
+      'process.env.VEHICLE_ROUTE': JSON.stringify('/vehicles')
     },
   };
 });

@@ -27,7 +27,6 @@ function Map(){
             center: [lon, lat],
             zoom: zoom
         });
-
     });
 
     async function showRoute(json_route) {
