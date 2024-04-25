@@ -72,7 +72,7 @@ function Map(){
       var vin = placeHolderVIN
   
       // not sure if await is necesary 
-      let res = await fetch(`${backend_url}${api_route}${data_route}/vehicle-route-request/` + vin, {
+      let res = await fetch(`${backend_url}${api_route}${data_route}/vehicle-route-request/${vin}`, {
         method: 'GET',
         headers: {
           Accept: 'application/json',
