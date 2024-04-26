@@ -5,13 +5,6 @@ import "../styles/wego_map.css";
 
 function Map( {vehiclesData} ){
 
-    // const fleetMap = document.getElementById("fleetMap");
-    const placeHolderVIN = 1001
-
-    const backend_url = process.env.REACT_APP_BACKEND_URL;
-    const api_route = process.env.API_ROUTE;
-    const data_route = process.env.DATA_ROUTE;
-
     mapboxgl.accessToken = 'pk.eyJ1IjoiZmlubjA3IiwiYSI6ImNsc2RzeWs5bDAwZ3gyanBqNGNoYmFvejYifQ.BT-DZloFB8-nheNJvf_0Ag';
     const mapContainer = useRef(null);
     const map = useRef(null);
@@ -27,15 +20,48 @@ function Map( {vehiclesData} ){
             center: [lon, lat],
             zoom: zoom
         });
-
-        console.log("Test: " + vehiclesData)
     }, [vehiclesData]);
 
-    async function showRoutes() {
-      // Loop through each vehicle in vehiclesData
-      vehiclesData.forEach((vehicle) => {
-        console.log(vehicle.route)
+    function getStatusColor(vehicleStatus){
+        const statusToColorMap = {
+            IDLE: '#206487',          // Primary
+            DELIVERY: '#53b353',      // Green
+            MAINTENANCE: '#daa25f',   // Goldenrod
+            ERROR: '#ba1a1a'          // Error
+        };
 
+        return statusToColorMap[vehicleStatus]
+    }
+
+    function createVehicleMarker(vehicle){
+        // Create a marker element
+        const markerElement = document.createElement('div');
+        markerElement.className = 'marker';
+        markerElement.style.width = '10px'; // Set width
+        markerElement.style.height = '10px'; // Set height
+        markerElement.style.borderRadius = '50%'; // Make it a circle
+        markerElement.style.backgroundColor = getStatusColor(vehicle.status)
+
+        // Create a marker at the vehicle's coordinates
+        const markerId = `marker-${vehicle.vin}`;
+        let marker = map.current.getLayer(markerId);
+        
+        console.log(vehicle)
+        console.log("Lat: " + vehicle.veh_lat + " | Long: " + vehicle.veh_lon)
+
+        if (marker) {
+            // If marker exists, update its position
+            marker.setLngLat([vehicle.veh_lon, vehicle.veh_lat]);
+        } else {
+            // If marker doesn't exist, add a new one
+            new mapboxgl.Marker(markerElement)
+            .setLngLat([vehicle.veh_lon, vehicle.veh_lat])
+            .addTo(map.current);
+        }
+    }
+
+    function createVehicleRoute(vehicle){
+        // Create a route
         const geojson = {
             type: 'Feature',
             properties: {},
@@ -45,14 +71,17 @@ function Map( {vehiclesData} ){
             }
         };
   
-        const layerId = `route-${vehicle.vin}`;
+        // route id by vin
+        const routeId = `route-${vehicle.vin}`;
 
-        if (map.current.getSource(layerId)) {
-        map.current.getSource(layerId).setData(geojson);
+        // update old route
+        if (map.current.getSource(routeId)) {
+            map.current.getSource(routeId).setData(geojson);
         }
+        // add route
         else{
         map.current.addLayer({
-            id: layerId,
+            id: routeId,
             type: 'line',
             source: {
                 type: 'geojson',
@@ -69,11 +98,20 @@ function Map( {vehiclesData} ){
             }
         });
         }
+    }
+
+    async function showVehiclesAndRoutes() {
+      // Loop through each vehicle in vehiclesData
+      vehiclesData.forEach((vehicle) => {
+
+        createVehicleMarker(vehicle)
+        createVehicleRoute(vehicle)
+
     });
   }
   
 
-    showRoutes();
+    showVehiclesAndRoutes();
 
     return (
         <div id="fleetMap" ref={mapContainer}></div>

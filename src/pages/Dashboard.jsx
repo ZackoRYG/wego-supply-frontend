@@ -41,19 +41,15 @@ function Dashboard(){
 
     }
 
-    // useEffect(() => {
-    //     const interval = setInterval(() => {
+    useEffect(() => {
+        const interval = setInterval(() => {
 
-    //       console.log('Logs every 2 seconds');
+          getAllVehicleRoute();
 
-    //       getAllVehicleRoute();
-
-    //     }, 2000);
+        }, 2000);
       
-    //     return () => clearInterval(interval); // This represents the unmount function
-    //   });
-
-    console.log("TestL: " + vehiclesData)
+        return () => clearInterval(interval); // This represents the unmount function
+      });
 
     if (loading) {
         return <div>Loading...</div>; // Render loading indicator while data is being fetched
@@ -72,7 +68,7 @@ function Dashboard(){
                             <OptionsPanel/>
                         </div>
                         <div className="col-10 px-0">
-                            <Map/>
+                            <Map vehiclesData={vehiclesData}/>
                         </div>
                     </div>
                 </div>
