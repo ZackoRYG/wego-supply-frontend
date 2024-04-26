@@ -3,7 +3,7 @@ import mapboxgl from 'mapbox-gl';
 
 import "../styles/wego_map.css";
 
-function Map(){
+function Map( {vehiclesData} ){
 
     // const fleetMap = document.getElementById("fleetMap");
     const placeHolderVIN = 1001
@@ -27,17 +27,27 @@ function Map(){
             center: [lon, lat],
             zoom: zoom
         });
-    });
 
-    async function showRoute(json_route) {
-        const route = json_route//data.geometry.coordinates;
-        const geojson = {
+        console.log("Test: " + vehiclesData)
+    }, [vehiclesData]);
+
+    async function showRoutes() {
+        // loop through each vehicle in vehiclesData
+          const lineFeatures = vehiclesData.map(vehicle => ({
             type: 'Feature',
             properties: {},
             geometry: {
-              type: 'LineString',
-              coordinates: route
+                type: 'LineString',
+                coordinates: vehicle.route
             }
+          }));
+
+          console.log(lineFeatures)
+      
+      // Create a GeoJSON FeatureCollection with the line features
+          const geojson = {
+              type: 'FeatureCollection',
+              features: lineFeatures
           };
           // if the route already exists on the map, we'll reset it using setData
           if (map.current.getSource('route')) {
@@ -65,42 +75,44 @@ function Map(){
         }
     };
 
-    const handleGetVehicleRoute = async() =>{
-  
-      // define form json
-      
-      var vin = placeHolderVIN
-  
-      // not sure if await is necesary 
-      let res = await fetch(`${backend_url}${api_route}${data_route}/vehicle-route-request/${vin}`, {
-        method: 'GET',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json'
-        },
-      })
-      if (!res.ok) { // API was not called successfully
-        throw new Error('Network response was not ok');
-      }
-      
-      try {
-          let returnJSON = await res.json();
-          console.log(returnJSON);
-      
-          let status = returnJSON.status;
-          console.log("Status is:", status);
-      
-          if (status == "success") {
-            showRoute(returnJSON.route)
-          } else {
-              errorMsg.classList.remove('d-none');
-          }
-      } catch (error) {
-          console.error('Error parsing JSON:', error);
-      }
-    }
+    showRoutes();
 
-    handleGetVehicleRoute()
+    // const handleGetVehicleRoute = async() =>{
+  
+    //   // define form json
+      
+    //   var vin = placeHolderVIN
+  
+    //   // not sure if await is necesary 
+    //   let res = await fetch(`${backend_url}${api_route}${data_route}/get-all-vehicles`, {
+    //     method: 'GET',
+    //     headers: {
+    //       Accept: 'application/json',
+    //       'Content-Type': 'application/json'
+    //     },
+    //   })
+    //   if (!res.ok) { // API was not called successfully
+    //     throw new Error('Network response was not ok');
+    //   }
+      
+    //   try {
+    //       let returnJSON = await res.json();
+    //       console.log(returnJSON);
+      
+    //       let status = returnJSON.status;
+    //       console.log("Status is:", status);
+      
+    //       if (status == "success") {
+    //         showRoute(returnJSON.route)
+    //       } else {
+    //           errorMsg.classList.remove('d-none');
+    //       }
+    //   } catch (error) {
+    //       console.error('Error parsing JSON:', error);
+    //   }
+    // }
+
+    // handleGetVehicleRoute()
     
     // var markerLon = -97.75280733759806
     // var markerLat = 30.22900303498313

@@ -4,7 +4,7 @@ import FleetTab from "../components/FleetTab.jsx";
 
 import "../styles/wego_fleet_panel.css";
 
-function FleetPanel() {
+function FleetPanel( {vehiclesData} ) {
 
     return (
         <Accordion defaultActiveKey={['1']} flush alwaysOpen id="fleetPanel">
