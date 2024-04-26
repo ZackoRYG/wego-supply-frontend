@@ -1,5 +1,7 @@
 import Accordion from 'react-bootstrap/Accordion';
 
+import React, { useRef, useEffect, useState, useCallback } from 'react';
+
 import VehicleTab from "../components/VehicleTab.jsx";
 
 import "../styles/wego_fleet_tab.css";
@@ -9,32 +11,33 @@ function FleetTab(props) {
     // const fleetIDInit = "#fleet" + props.fleetID;
     const [vehiclesData, setVehiclesData] = useState([]);
 
-    function getStatusColor(vehicleStatus){
-        const statusToColorMap = {
+    function getStatusAbbreviation(vehicleStatus){
+        const statusToAbbreviationMap = {
             IDLE: 'idle',          // Primary
             DELIVERY: 'deliv',      // Green
             MAINTENANCE: 'maint',   // Goldenrod
             ERROR: 'error'          // Error
         };
 
-        return statusToColorMap[vehicleStatus]
+        return statusToAbbreviationMap[vehicleStatus]
     }
 
     useEffect(() => {
-        setVehiclesData = props.vehiclesData
+        setVehiclesData(props.vehiclesData)
+
+        console.log(props.vehiclesData)
     }, [props]);
 
     return (
         <Accordion.Item eventKey={props.fleetID}>
             <Accordion.Header>FLEET NAME</Accordion.Header>
-            {doctors.map((doctor, index) => (
-                <Accordion.Body className="p-0">
-                    <VehicleTab status="idle"/>
-                    <VehicleTab status="deliv"/>
-                    <VehicleTab status="maint"/>
-                    <VehicleTab status="error"/>
-                </Accordion.Body>
-            ))}
+            <Accordion.Body className="p-0">
+                {vehiclesData.map((vehicle, index) => (
+                    <React.Fragment key={index}>
+                        <VehicleTab status={getStatusAbbreviation(vehicle.status)} vin={vehicle.vin}/>
+                    </React.Fragment>
+                ))}
+            </Accordion.Body>
         </Accordion.Item>
     );
 }
