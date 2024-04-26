@@ -16,7 +16,7 @@ function Dashboard(){
     const data_route = process.env.DATA_ROUTE;
 
     const [vehiclesData, setVehiclesData] = useState([]);
-    const [loading, setLoading] = useState(true); // Add loading state
+    const [loading, setLoading] = useState(false); // Add loading state
 
     const getAllVehicleRoute = async() =>{
   
@@ -41,17 +41,17 @@ function Dashboard(){
 
     }
 
-    useEffect(() => {
-        const interval = setInterval(() => {
+    // useEffect(() => {
+    //     const interval = setInterval(() => {
 
-          console.log('Logs every 2 seconds');
+    //       console.log('Logs every 2 seconds');
 
-          getAllVehicleRoute();
+    //       getAllVehicleRoute();
 
-        }, 2000);
+    //     }, 2000);
       
-        return () => clearInterval(interval); // This represents the unmount function
-      });
+    //     return () => clearInterval(interval); // This represents the unmount function
+    //   });
 
     console.log("TestL: " + vehiclesData)
 
@@ -72,7 +72,7 @@ function Dashboard(){
                             <OptionsPanel/>
                         </div>
                         <div className="col-10 px-0">
-                            <Map vehiclesData={vehiclesData}/>
+                            <Map/>
                         </div>
                     </div>
                 </div>
