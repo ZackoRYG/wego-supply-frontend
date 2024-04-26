@@ -32,48 +32,44 @@ function Map( {vehiclesData} ){
     }, [vehiclesData]);
 
     async function showRoutes() {
-        // loop through each vehicle in vehiclesData
-          const lineFeatures = vehiclesData.map(vehicle => ({
-            type: 'Feature',
-            properties: {},
-            geometry: {
-                type: 'LineString',
-                coordinates: vehicle.route
-            }
-          }));
-
-          console.log(lineFeatures)
-      
-      // Create a GeoJSON FeatureCollection with the line features
+      // Loop through each vehicle in vehiclesData
+      vehiclesData.forEach((vehicle) => {
           const geojson = {
-              type: 'FeatureCollection',
-              features: lineFeatures
-          };
-          // if the route already exists on the map, we'll reset it using setData
-          if (map.current.getSource('route')) {
-            map.current.getSource('route').setData(geojson);
-          }
-          // otherwise, we'll make a new request
-          else {
-            map.current.addLayer({
-              id: 'route',
-              type: 'line',
-              source: {
-                type: 'geojson',
-                data: geojson
-              },
-              layout: {
-                'line-join': 'round',
-                'line-cap': 'round'
-              },
-              paint: {
-                'line-color': '#3887be',
-                'line-width': 5,
-                'line-opacity': 0.75
+              type: 'Feature',
+              properties: {},
+              geometry: {
+                  type: 'LineString',
+                  coordinates: vehicle.route
               }
+          };
+  
+          const layerId = `route-${vehicle.vin}`;
+
+          if (map.current.getSource(layerId)) {
+            map.current.getSource(layerId).setData(geojson);
+          }
+          else{
+            map.current.addLayer({
+                id: layerId,
+                type: 'line',
+                source: {
+                    type: 'geojson',
+                    data: geojson
+                },
+                layout: {
+                    'line-join': 'round',
+                    'line-cap': 'round'
+                },
+                paint: {
+                    'line-color': '#3887be',
+                    'line-width': 5,
+                    'line-opacity': 0.75
+                }
             });
-        }
-    };
+          }
+      });
+  }
+  
 
     showRoutes();
 
