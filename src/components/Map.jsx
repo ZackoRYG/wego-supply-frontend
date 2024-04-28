@@ -12,6 +12,8 @@ function Map( {vehiclesData} ){
     const [lat, setLat] = useState(30.22900303498313);
     const [zoom, setZoom] = useState(9);
 
+    const [markers, setMarkers] = useState({});
+
     useEffect(() => {
         if (map.current) { return; }
         map.current = new mapboxgl.Map({
@@ -33,6 +35,11 @@ function Map( {vehiclesData} ){
         return statusToColorMap[vehicleStatus]
     }
 
+    // Function to get a marker by ID
+    function getMarkerById(markerId) {
+        return markers[markerId] || null;
+    }
+
     function createVehicleMarker(vehicle){
         // Create a marker element
         const markerElement = document.createElement('div');
@@ -44,19 +51,28 @@ function Map( {vehiclesData} ){
 
         // Create a marker at the vehicle's coordinates
         const markerId = `marker-${vehicle.vin}`;
-        let marker = map.current.getLayer(markerId);
+        let marker = getMarkerById(markerId)
+        console.log(marker)
         
         console.log(vehicle)
-        console.log("Lat: " + vehicle.veh_lat + " | Long: " + vehicle.veh_lon)
+        console.log("ADD MARKER: Lat: " + vehicle.veh_lat + " | Long: " + vehicle.veh_lon)
+        console.log("MARKER 1001:" + markerId["marker-1001"])
 
-        if (marker) {
+        if (marker != null) {
             // If marker exists, update its position
+            console.log("Marker exists!")
             marker.setLngLat([vehicle.veh_lon, vehicle.veh_lat]);
+            marker.getElement().style.backgroundColor = getStatusColor(vehicle.status);
         } else {
             // If marker doesn't exist, add a new one
-            new mapboxgl.Marker(markerElement)
+            console.log("Marker NOTE exists!")
+            let newMarker = new mapboxgl.Marker(markerElement)
             .setLngLat([vehicle.veh_lon, vehicle.veh_lat])
             .addTo(map.current);
+
+            console.log(markerId)
+            setMarkers(prevMarkers => ({ ...prevMarkers, [markerId]: newMarker }));
+            console.log("MARKER INSTANCE" + newMarker)
         }
     }
 
@@ -76,10 +92,12 @@ function Map( {vehiclesData} ){
 
         // update old route
         if (map.current.getSource(routeId)) {
+            console.log("Route exists!")
             map.current.getSource(routeId).setData(geojson);
         }
         // add route
         else{
+            console.log("Route NOT exists!")
         map.current.addLayer({
             id: routeId,
             type: 'line',
