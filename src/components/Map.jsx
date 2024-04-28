@@ -28,7 +28,7 @@ function Map( {vehiclesData} ){
         const statusToColorMap = {
             IDLE: '#206487',          // Primary
             DELIVERY: '#53b353',      // Green
-            OTW: '#53b353',
+            OTW: '#2db7e1',           // Aqua
             MAINTENANCE: '#daa25f',   // Goldenrod
             ERROR: '#ba1a1a'          // Error
         };

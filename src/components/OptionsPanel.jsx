@@ -8,6 +8,12 @@ function OptionsPanel() {
             vehiclesToFilter[i].parentElement.classList.toggle('d-none');
         }
     }
+    const filterOTW = (e) => {
+        const vehiclesToFilter = document.getElementsByClassName("otw");
+        for (let i = 0; i < vehiclesToFilter.length; i++) {
+            vehiclesToFilter[i].parentElement.classList.toggle('d-none');
+        }
+    }
     const filterDeliv = (e) => {
         const vehiclesToFilter = document.getElementsByClassName("deliv");
         for (let i = 0; i < vehiclesToFilter.length; i++) {
@@ -53,6 +59,19 @@ function OptionsPanel() {
                             />
                             <label className="form-check-label" htmlFor="checkboxIdle">
                             Idle
+                            </label>
+                        </div>
+                        <div className="form-check">
+                            <input
+                            className="form-check-input"
+                            type="checkbox"
+                            defaultValue=""
+                            id="checkboxOTW"
+                            defaultChecked="checked"
+                            onChange={filterOTW}
+                            />
+                            <label className="form-check-label" htmlFor="checkboxOTW">
+                            On The Way
                             </label>
                         </div>
                         <div className="form-check">

@@ -14,6 +14,7 @@ function FleetTab(props) {
     function getStatusAbbreviation(vehicleStatus){
         const statusToAbbreviationMap = {
             IDLE: 'idle',          // Primary
+            OTW: 'otw',             // Aqua
             DELIVERY: 'deliv',      // Green
             MAINTENANCE: 'maint',   // Goldenrod
             ERROR: 'error'          // Error
