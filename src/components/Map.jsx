@@ -40,6 +40,18 @@ function Map( {vehiclesData} ){
         return markers[markerId] || null;
     }
 
+    function prependLocationToRoute(vehicle){
+        
+        const vehicleLocation = [vehicle.veh_lon, vehicle.veh_lat]
+
+        const routeWithPrepended = [
+            vehicleLocation, // New lat long
+            ...vehicle.route   // Spread the existing array
+        ];
+
+        return routeWithPrepended
+    }
+
     function createVehicleMarker(vehicle){
         // Create a marker element
         const markerElement = document.createElement('div');
@@ -78,12 +90,17 @@ function Map( {vehiclesData} ){
 
     function createVehicleRoute(vehicle){
         // Create a route
+        console.log("2D Array: " + vehicle.route)
+        // console.log("JSON -> 2D Array: " + JSON.parse(vehicle.route))
+
+        let prependedRoute = prependLocationToRoute(vehicle)
+
         const geojson = {
             type: 'Feature',
             properties: {},
             geometry: {
                 type: 'LineString',
-                coordinates: vehicle.route
+                coordinates: prependedRoute
             }
         };
   
@@ -121,7 +138,6 @@ function Map( {vehiclesData} ){
     async function showVehiclesAndRoutes() {
       // Loop through each vehicle in vehiclesData
       vehiclesData.forEach((vehicle) => {
-
         createVehicleMarker(vehicle)
         createVehicleRoute(vehicle)
 
