@@ -15,6 +15,7 @@ function AddVehicle(){
   const [vehicleForm, populateVehicleForm] = useState({vin: '', lat: '', long: ''});
   const [user, setUser] = useState();
   const navigate = useNavigate();
+  const errorMsg = document.querySelector("#vehicleAddFailText");
 
   useEffect(() => {
     const loggedInUser = localStorage.getItem("supplyUser");
@@ -26,7 +27,7 @@ function AddVehicle(){
   // Populates addVehicleForm constant with values entered by user
   const handleFormInput = (e) => {
     const {name, value} = e.target;
-    populateVehicleForm({...addVehicleForm, [name]:value})
+    populateVehicleForm({...vehicleForm, [name]:value})
   }
 
   // Do API call to flask
@@ -37,18 +38,20 @@ function AddVehicle(){
 
     // define form json
     let addVehicleFormJSON = JSON.stringify({
-      vID: vehicleForm.vin,
-      lat: vehicleForm.lat,
-      long: vehicleForm.long
+      vin: vehicleForm.vin,
+      veh_lat: vehicleForm.lat,
+      veh_lon: vehicleForm.long
     })
 
+    console.log(addVehicleFormJSON);
+
     // not sure if await is necesary 
-    let res = await fetch(`${backend_url}${api_route}${vehicle_route}/add-vehicle`, {
+    let res = await fetch(`${backend_url}${api_route}${vehicle_route}/vehicle-add`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: loginFormJSON
+      body: addVehicleFormJSON
     })
     if (!res.ok) { // API was not called successfully
       throw new Error('Network response was not ok');
@@ -88,11 +91,9 @@ function AddVehicle(){
                     </label>
                     <input
                       type="text"
-                      placeholder="UserName123"
                       id="vin"
                       name="vin"
-                      pattern="[a-zA-Z0-9_]{3,20}"
-                      title="Username must be between 3 to 20 characters long, and contain only letters, numbers, and underscores"
+                      pattern="^[0-9]*$"
                       required=""
                       value={vehicleForm.vin}
                       onChange={handleFormInput}
@@ -102,10 +103,9 @@ function AddVehicle(){
                       </label>
                       <input
                         type="text"
-                        placeholder="UserName123"
                         id="lat"
                         name="lat"
-                        pattern="^[0-9.-]*$"
+                        pattern="^[0-9.\-]*$"
                         title="Latitude must be between -90 and 90, inclusive."
                         required=""
                         value={vehicleForm.lat}
@@ -116,10 +116,9 @@ function AddVehicle(){
                       </label>
                       <input
                         type="text"
-                        placeholder="UserName123"
                         id="long"
                         name="long"
-                        pattern="^[0-9.-]*$"
+                        pattern="^[0-9.\-]*$"
                         title="Longitude must be between -180 and 180, inclusive."
                         required=""
                         value={vehicleForm.long}

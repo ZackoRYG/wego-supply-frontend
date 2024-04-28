@@ -27,6 +27,9 @@
 .idle {
     background-color: var(--primary);
 }
+.otw {
+    background-color: rgb(45, 183, 225);
+}
 .deliv {
     background-color: rgb(83, 179, 83);
 }
