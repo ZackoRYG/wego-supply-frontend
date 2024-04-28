@@ -3,9 +3,7 @@ import mapboxgl from 'mapbox-gl';
 
 import "../styles/wego_map.css";
 
-function Map(){
-
-    // const fleetMap = document.getElementById("fleetMap");
+function Map( {vehiclesData} ){
 
     mapboxgl.accessToken = 'pk.eyJ1IjoiZmlubjA3IiwiYSI6ImNsc2RzeWs5bDAwZ3gyanBqNGNoYmFvejYifQ.BT-DZloFB8-nheNJvf_0Ag';
     const mapContainer = useRef(null);
@@ -13,6 +11,8 @@ function Map(){
     const [lon, setLng] = useState(-97.75280733759806);
     const [lat, setLat] = useState(30.22900303498313);
     const [zoom, setZoom] = useState(9);
+
+    const [markers, setMarkers] = useState({});
 
     useEffect(() => {
         if (map.current) { return; }
@@ -22,118 +22,137 @@ function Map(){
             center: [lon, lat],
             zoom: zoom
         });
+    }, [vehiclesData]);
+
+    function getStatusColor(vehicleStatus){
+        const statusToColorMap = {
+            IDLE: '#206487',          // Primary
+            DELIVERY: '#53b353',      // Green
+            OTW: '#53b353',
+            MAINTENANCE: '#daa25f',   // Goldenrod
+            ERROR: '#ba1a1a'          // Error
+        };
+
+        return statusToColorMap[vehicleStatus]
+    }
+
+    // Function to get a marker by ID
+    function getMarkerById(markerId) {
+        return markers[markerId] || null;
+    }
+
+    function prependLocationToRoute(vehicle){
+
+        let returnRoute = []
+
+        if (vehicle.route.length != 0) {
+            const vehicleLocation = [vehicle.veh_lon, vehicle.veh_lat]
+
+            const routeWithPrepended = [
+                vehicleLocation, // New lat long
+                ...vehicle.route   // Spread the existing array
+            ];
+
+            returnRoute = routeWithPrepended
+        }
+
+        return returnRoute
+    }
+
+    function createVehicleMarker(vehicle){
+        // Create a marker element
+        const markerElement = document.createElement('div');
+        markerElement.className = 'marker';
+        markerElement.style.width = '10px'; // Set width
+        markerElement.style.height = '10px'; // Set height
+        markerElement.style.borderRadius = '50%'; // Make it a circle
+        markerElement.style.backgroundColor = getStatusColor(vehicle.status)
+
+        // Create a marker at the vehicle's coordinates
+        const markerId = `marker-${vehicle.vin}`;
+        let marker = getMarkerById(markerId)
+        console.log(marker)
+        
+        console.log(vehicle)
+        console.log("ADD MARKER: Lat: " + vehicle.veh_lat + " | Long: " + vehicle.veh_lon)
+        console.log("MARKER 1001:" + markerId["marker-1001"])
+
+        if (marker != null) {
+            // If marker exists, update its position
+            console.log("Marker exists!")
+            marker.setLngLat([vehicle.veh_lon, vehicle.veh_lat]);
+            marker.getElement().style.backgroundColor = getStatusColor(vehicle.status);
+        } else {
+            // If marker doesn't exist, add a new one
+            console.log("Marker NOTE exists!")
+            let newMarker = new mapboxgl.Marker(markerElement)
+            .setLngLat([vehicle.veh_lon, vehicle.veh_lat])
+            .addTo(map.current);
+
+            console.log(markerId)
+            setMarkers(prevMarkers => ({ ...prevMarkers, [markerId]: newMarker }));
+            console.log("MARKER INSTANCE" + newMarker)
+        }
+    }
+
+    function createVehicleRoute(vehicle){
+        // Create a route
+        console.log("2D Array: " + vehicle.route)
+        // console.log("JSON -> 2D Array: " + JSON.parse(vehicle.route))
+
+        let prependedRoute = prependLocationToRoute(vehicle)
+
+        const geojson = {
+            type: 'Feature',
+            properties: {},
+            geometry: {
+                type: 'LineString',
+                coordinates: prependedRoute
+            }
+        };
+  
+        // route id by vin
+        const routeId = `route-${vehicle.vin}`;
+
+        // update old route
+        if (map.current.getSource(routeId)) {
+            console.log("Route exists!")
+            map.current.getSource(routeId).setData(geojson);
+        }
+        // add route
+        else{
+            console.log("Route NOT exists!")
+        map.current.addLayer({
+            id: routeId,
+            type: 'line',
+            source: {
+                type: 'geojson',
+                data: geojson
+            },
+            layout: {
+                'line-join': 'round',
+                'line-cap': 'round'
+            },
+            paint: {
+                'line-color': '#3887be',
+                'line-width': 5,
+                'line-opacity': 0.75
+            }
+        });
+        }
+    }
+
+    async function showVehiclesAndRoutes() {
+      // Loop through each vehicle in vehiclesData
+      vehiclesData.forEach((vehicle) => {
+        createVehicleMarker(vehicle)
+        createVehicleRoute(vehicle)
 
     });
-    
-    // var markerLon = -97.75280733759806
-    // var markerLat = 30.22900303498313
-    
-    // mapboxgl.accessToken = accessToken;
-    
-    // // fetch('data.json')
-    // // .then(response => response.json())
-    // // .then(data => {
-    // //     const geojson = {
-    // //         type: 'FeatureCollection',
-    // //         features: data
-    // //     };
-    // //     console.log(geojson); // Use the geojson data
-    // //     this.forceUpdate();
-    // // })
-    // // .catch(error => console.error('Error loading JSON:', error));
-    
-    // const geojson = {
-    //             type: 'FeatureCollection',
-    //             features: [
-    //                 {
-    //                     "type": "Feature",
-    //                     "geometry": {
-    //                     "type": "Point",
-    //                     "coordinates": [
-    //                         -11,
-    //                         38
-    //                     ]
-    //                     }
-    //                 },
-    //                 {
-    //                     "type": "Feature",
-    //                     "geometry": {
-    //                     "type": "Point",
-    //                     "coordinates": [
-    //                         -12,
-    //                         77
-    //                     ]
-    //                     }
-    //                 },
-    //                 {
-    //                     "type": "Feature",
-    //                     "geometry": {
-    //                     "type": "Point",
-    //                     "coordinates": [
-    //                         -171,
-    //                         57
-    //                     ]
-    //                     }
-    //                 },
-    //                 {
-    //                     "type": "Feature",
-    //                     "geometry": {
-    //                     "type": "Point",
-    //                     "coordinates": [
-    //                         -14,
-    //                         59
-    //                     ]
-    //                     }
-    //                 },
-    //                 {
-    //                     "type": "Feature",
-    //                     "geometry": {
-    //                     "type": "Point",
-    //                     "coordinates": [
-    //                         115,
-    //                         -41
-    //                     ]
-    //                     }
-    //                 }
-    //                 ]
-    //         };
-    
-    // var map = new mapboxgl.Map({
-    //     container: "fleetMap",
-    //     style: 'mapbox://styles/mapbox/streets-v11', // stylesheet location
-    //     center: [markerLon, markerLat], // starting position [longitude, latitude]
-    //     zoom: 15 // starting zoom
-    // });
-    
-    // // add markers to map
-    // for (const feature of geojson.features) {
-    //     // create a HTML element for each feature
-    //     const el = document.createElement('div');
-    //     el.className = 'marker';
-    
-    //     // make a marker for each feature and add to the map
-    //     new mapboxgl.Marker(el).setLngLat(feature.geometry.coordinates).addTo(map);
-    // }
-    
-    // function getLocation() {
-    //     if (navigator.geolocation) {
-    //         navigator.geolocation.getCurrentPosition(showPosition);
-    //             const marker = new mapboxgl.Marker().setLngLat([markerLon, markerLat]).addTo(map);
-    //     } else {
-    //         fleetMap.innerHTML = "Geolocation is not supported by this browser.";
-    //     }
-    // }
-    // function showPosition(position) {
-    //     markerLat = position.coords.latitude;
-    //     markerLon = position.coords.longitude;
-    // }
-    
-    // const nav = new mapboxgl.NavigationControl({
-    //     showCompass: true,
-    //     showZoom: true,
-    //     visualizePitch: true});
-        
-    // map.addControl(nav, 'bottom-right');
+  }
+  
+
+    showVehiclesAndRoutes();
 
     return (
         <div id="fleetMap" ref={mapContainer}></div>
