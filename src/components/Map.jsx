@@ -41,15 +41,21 @@ function Map( {vehiclesData} ){
     }
 
     function prependLocationToRoute(vehicle){
-        
-        const vehicleLocation = [vehicle.veh_lon, vehicle.veh_lat]
 
-        const routeWithPrepended = [
-            vehicleLocation, // New lat long
-            ...vehicle.route   // Spread the existing array
-        ];
+        const returnRoute = []
 
-        return routeWithPrepended
+        if (vehicle.route.length != 0) {
+            const vehicleLocation = [vehicle.veh_lon, vehicle.veh_lat]
+
+            const routeWithPrepended = [
+                vehicleLocation, // New lat long
+                ...vehicle.route   // Spread the existing array
+            ];
+
+            returnRoute = routeWithPrepended
+        }
+
+        return returnRoute
     }
 
     function createVehicleMarker(vehicle){
