@@ -42,7 +42,7 @@ function Map( {vehiclesData} ){
 
     function prependLocationToRoute(vehicle){
 
-        const returnRoute = []
+        let returnRoute = []
 
         if (vehicle.route.length != 0) {
             const vehicleLocation = [vehicle.veh_lon, vehicle.veh_lat]
